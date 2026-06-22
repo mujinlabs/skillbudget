@@ -1,0 +1,39 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "mujin-skillbudget"
+version = "0.1.0"
+description = "Budget the always-loaded token cost of your AI agent context (CLAUDE.md, skill descriptions, Cursor rules) and fail CI when it bloats."
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [{ name = "Mujin Labs" }]
+keywords = ["ai-agents", "claude-code", "skills", "mcp", "tokens", "context", "ci", "cursor"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Environment :: Console",
+  "Intended Audience :: Developers",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Topic :: Software Development :: Quality Assurance",
+]
+dependencies = []  # stdlib-only core; tiktoken optional for exact counts
+
+[project.optional-dependencies]
+accurate = ["tiktoken"]
+
+[project.urls]
+Homepage = "https://github.com/mujinlabs/skillbudget"
+Issues = "https://github.com/mujinlabs/skillbudget/issues"
+
+[project.scripts]
+skillbudget = "skillbudget.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/skillbudget"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
