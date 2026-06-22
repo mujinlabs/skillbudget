@@ -1,5 +1,10 @@
 # skillbudget
 
+[![CI](https://github.com/mujinlabs/skillbudget/actions/workflows/ci.yml/badge.svg)](https://github.com/mujinlabs/skillbudget/actions/workflows/ci.yml)
+[![PyPI](https://img.shields.io/pypi/v/mujin-skillbudget)](https://pypi.org/project/mujin-skillbudget/)
+[![Python](https://img.shields.io/pypi/pyversions/mujin-skillbudget)](https://pypi.org/project/mujin-skillbudget/)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+
 **Your agent's always-loaded context has a token budget. Spend it wisely — and fail CI when you blow it.**
 
 Every turn, before the user says a word, your coding agent loads `CLAUDE.md`, every
